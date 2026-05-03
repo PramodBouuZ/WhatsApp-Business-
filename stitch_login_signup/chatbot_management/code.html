@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chatbot Management - BANTCinfirm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#edeeef",
+                        "primary-container": "#003366",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "on-background": "#191c1d",
+                        "on-tertiary-container": "#4f3d00",
+                        "background": "#f8f9fa",
+                        "on-primary-fixed": "#001b3c",
+                        "on-error-container": "#93000a",
+                        "surface": "#f8f9fa",
+                        "inverse-primary": "#a7c8ff",
+                        "surface-bright": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#799dd6",
+                        "outline-variant": "#c3c6d1",
+                        "surface-tint": "#3a5f94",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-fixed": "#ffe08b",
+                        "on-tertiary-fixed": "#241a00",
+                        "primary-fixed": "#d5e3ff",
+                        "surface-dim": "#d9dadb",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary-fixed-dim": "#f1c100",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "tertiary": "#745b00",
+                        "secondary-fixed": "#d4e3ff",
+                        "on-secondary-fixed-variant": "#2f486a",
+                        "on-secondary": "#ffffff",
+                        "tertiary-container": "#d0a600",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001c3a",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "inverse-on-surface": "#f0f1f2",
+                        "primary": "#001e40",
+                        "on-surface-variant": "#43474f",
+                        "error": "#ba1a1a",
+                        "outline": "#737780",
+                        "secondary": "#476083",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "secondary-container": "#bdd6ff",
+                        "secondary-fixed-dim": "#afc8f0",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "on-secondary-container": "#445d80",
+                        "on-surface": "#191c1d"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .sidebar-gradient {
+            background: linear-gradient(135deg, #001e40 0%, #003366 100%);
+        }
+        .active-tab-indicator {
+            width: 3px;
+            height: 100%;
+            background-color: #FFCC00;
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 w-full z-50 glass-header shadow-sm flex justify-between items-center px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tight text-[#003366] font-headline">BANTCinfirm</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors">settings</span>
+</div>
+<img alt="User profile avatar" class="w-10 h-10 rounded-full border border-outline-variant" data-alt="Professional headshot of a corporate executive in a suit with a confident expression and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoXo4O4lydUju3DHyXIupdfUgQi6FcrwQcGLAjELcc7FIAneKta-yWoI4za9oF-oSxODc12NfXAoSYZwqLsle6a0t9h91BM8ImHKJblTTx4MK9Qiox3Ss_8Aath8epMe_0lhU2aVBdQbQcUpTKzrkmXJQhBO_ovqJMqzd2lot5k_YsNyvgZ8tD6ULcCUKCRiRDUAbmPYX_WGdkNyrw4NEFGfSwuimHF1h6sHF07Kl-tc4ISNGL-Ha-nbeV6SQtDClHPEDvs0amHrk"/>
+</div>
+</header>
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f3f4f5] z-40">
+<div class="flex flex-col gap-2 p-4 pt-20 h-full">
+<div class="mb-6 px-4">
+<h2 class="font-headline font-extrabold text-[#003366] text-lg uppercase tracking-wider">BANTCinfirm</h2>
+<p class="text-[10px] text-slate-500 font-medium uppercase tracking-[0.2em]">Enterprise Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 text-slate-600 py-3 px-4 hover:bg-slate-200/50 hover:translate-x-1 transition-all cursor-pointer select-none">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 text-slate-600 py-3 px-4 hover:bg-slate-200/50 hover:translate-x-1 transition-all cursor-pointer select-none">
+<span class="material-symbols-outlined">send_money</span>
+<span class="font-medium text-sm">Bulk Sender</span>
+</div>
+<!-- Active Tab: Chatbot -->
+<div class="flex items-center gap-3 bg-white text-[#003366] rounded-lg py-3 px-4 border-l-4 border-[#FFCC00] shadow-sm select-none">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-bold text-sm">Chatbot</span>
+</div>
+<div class="flex items-center gap-3 text-slate-600 py-3 px-4 hover:bg-slate-200/50 hover:translate-x-1 transition-all cursor-pointer select-none">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-medium text-sm">Agent Console</span>
+</div>
+<div class="flex items-center gap-3 text-slate-600 py-3 px-4 hover:bg-slate-200/50 hover:translate-x-1 transition-all cursor-pointer select-none">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-medium text-sm">Compliance</span>
+</div>
+<div class="flex items-center gap-3 text-slate-600 py-3 px-4 hover:bg-slate-200/50 hover:translate-x-1 transition-all cursor-pointer select-none">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</div>
+</nav>
+<div class="mt-auto p-4 bg-primary-container rounded-xl">
+<p class="text-[10px] text-on-primary-container font-bold uppercase mb-2">Account Status</p>
+<button class="w-full bg-[#FFCC00] text-[#241a00] py-2 px-4 rounded font-bold text-xs hover:opacity-90 transition-opacity">
+                    Upgrade Plan
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pl-64 pt-16 min-h-screen bg-surface">
+<div class="p-8">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-headline text-3xl font-extrabold text-primary tracking-tight">Chatbot Management</h1>
+<p class="text-on-surface-variant text-sm mt-1">Configure and monitor automated WhatsApp intelligence flows.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm font-semibold flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">history</span> History
+                    </button>
+<button class="px-6 py-2 bg-primary-container text-on-primary rounded-lg text-sm font-bold flex items-center gap-2 shadow-lg">
+<span class="material-symbols-outlined text-sm">add</span> Create New Bot
+                    </button>
+</div>
+</div>
+<!-- Dashboard Bento Grid -->
+<div class="grid grid-cols-12 gap-6">
+<!-- 1. Bot List (Left Span) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-4">
+<h3 class="font-headline font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">list</span> Active Bots
+                    </h3>
+<div class="space-y-4">
+<!-- Bot Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-green-500 shadow-sm hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h4 class="font-headline font-bold text-primary">Support_Bot_v2</h4>
+<p class="text-xs text-on-surface-variant">WhatsApp API: +1 800 555 0199</p>
+</div>
+<span class="bg-green-100 text-green-700 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">Active</span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant">
+<span>2.4k messages today</span>
+<span class="material-symbols-outlined text-primary-container">more_vert</span>
+</div>
+</div>
+<!-- Bot Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-tertiary shadow-sm hover:shadow-md transition-shadow cursor-pointer opacity-80">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h4 class="font-headline font-bold text-primary">Sales_Lead_Gen</h4>
+<p class="text-xs text-on-surface-variant">WhatsApp API: +1 800 555 0122</p>
+</div>
+<span class="bg-tertiary-container text-on-tertiary-container px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">Training</span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant">
+<span>Processing dataset...</span>
+<span class="material-symbols-outlined text-primary-container">more_vert</span>
+</div>
+</div>
+<!-- Bot Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border-l-4 border-slate-300 shadow-sm hover:shadow-md transition-shadow cursor-pointer opacity-60">
+<div class="flex justify-between items-start mb-3">
+<div>
+<h4 class="font-headline font-bold text-primary">Old_Feedback_Bot</h4>
+<p class="text-xs text-on-surface-variant">Disconnected</p>
+</div>
+<span class="bg-slate-100 text-slate-500 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">Paused</span>
+</div>
+<div class="flex items-center justify-between text-xs text-on-surface-variant">
+<span>Inactive for 12 days</span>
+<span class="material-symbols-outlined text-primary-container">more_vert</span>
+</div>
+</div>
+</div>
+<!-- AI Training Status Metric -->
+<div class="bg-primary text-white p-6 rounded-2xl relative overflow-hidden mt-2">
+<div class="relative z-10">
+<h4 class="text-xs font-bold uppercase tracking-widest text-on-primary-container mb-4">AI Model Accuracy</h4>
+<div class="text-4xl font-extrabold font-headline mb-2 tracking-tighter">94.2%</div>
+<p class="text-[11px] text-primary-container font-medium">Model: BANTC-LLM-04-Turbo</p>
+<div class="mt-4 w-full bg-primary-container rounded-full h-1.5 overflow-hidden">
+<div class="bg-[#FFCC00] h-full" style="width: 94%;"></div>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-9xl opacity-5 pointer-events-none">auto_awesome</span>
+</div>
+</div>
+<!-- 2. Flow Builder Concept (Center Span) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-4">
+<div class="bg-surface-container-low rounded-2xl border border-outline-variant/30 flex-1 relative min-h-[500px] overflow-hidden">
+<div class="absolute top-0 left-0 w-full p-4 flex justify-between items-center glass-header border-b border-outline-variant/10 z-10">
+<h3 class="font-headline font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">account_tree</span> Logic Flow: <span class="font-normal text-on-surface-variant">Support_Bot_v2</span>
+</h3>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-white rounded-lg transition-colors"><span class="material-symbols-outlined text-sm">zoom_in</span></button>
+<button class="p-2 hover:bg-white rounded-lg transition-colors"><span class="material-symbols-outlined text-sm">zoom_out</span></button>
+<div class="h-6 w-[1px] bg-outline-variant mx-1"></div>
+<button class="px-3 py-1 bg-primary text-white text-xs font-bold rounded-md">Save Flow</button>
+</div>
+</div>
+<!-- Visual Area Pattern -->
+<div class="w-full h-full bg-[radial-gradient(#d1d5db_1px,transparent_1px)] [background-size:24px_24px] opacity-40 absolute inset-0"></div>
+<!-- Flow Elements -->
+<div class="relative p-20 flex flex-col items-center gap-12">
+<!-- Trigger Node -->
+<div class="bg-white p-4 rounded-xl shadow-xl border border-primary-container/10 w-64">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[#FFCC00] text-sm">bolt</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Trigger</span>
+</div>
+<p class="text-sm font-semibold text-primary">Inbound Message</p>
+<p class="text-[10px] text-on-surface-variant italic mt-1">"I need help with my account"</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-3xl">arrow_downward</span>
+<!-- Logic Node -->
+<div class="bg-primary-container p-4 rounded-xl shadow-xl w-64 text-on-primary">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary-fixed-dim text-sm">psychology</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-primary-fixed-dim">AI Processing</span>
+</div>
+<p class="text-sm font-semibold">Categorize Intent</p>
+<div class="mt-3 flex flex-col gap-1">
+<div class="text-[10px] bg-primary/40 p-1.5 rounded flex justify-between">
+<span>Billing</span>
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+</div>
+<div class="text-[10px] opacity-40 p-1.5 rounded flex justify-between">
+<span>Technical</span>
+<span></span>
+</div>
+</div>
+</div>
+<div class="flex gap-40 relative">
+<!-- Connector Lines Concept (Simplified) -->
+<div class="absolute -top-12 left-1/2 -translate-x-1/2 w-[320px] h-[1px] bg-outline-variant"></div>
+<!-- Response Node A -->
+<div class="bg-white p-4 rounded-xl shadow-lg border-2 border-[#FFCC00] w-56">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-tertiary text-sm">chat_bubble</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Response</span>
+</div>
+<p class="text-xs leading-relaxed text-on-surface">"Sure! I can help with billing. Would you like to see your last invoice?"</p>
+</div>
+<!-- Action Node B -->
+<div class="bg-surface-container-highest p-4 rounded-xl shadow-lg border border-outline-variant w-56">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">person_add</span>
+<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Handover</span>
+</div>
+<p class="text-xs leading-relaxed text-on-surface">Route to <strong>Human Agent</strong> (Billing Dept)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Keyword Triggers (Left) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-4">
+<h3 class="font-headline font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined">vpn_key</span> Keyword Auto-Responses
+                    </h3>
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-outline-variant/10">
+<table class="w-full text-left text-sm">
+<thead>
+<tr class="bg-surface-container-low text-[10px] font-bold uppercase text-on-surface-variant tracking-wider">
+<th class="px-6 py-3">Keyword/Phrase</th>
+<th class="px-6 py-3">Match Type</th>
+<th class="px-6 py-3">Automated Response</th>
+<th class="px-6 py-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-semibold text-primary">"Pricing"</td>
+<td class="px-6 py-4"><span class="bg-slate-100 px-2 py-0.5 rounded text-[10px]">Exact Match</span></td>
+<td class="px-6 py-4 text-on-surface-variant">"Our plans start at $49/mo..."</td>
+<td class="px-6 py-4">
+<div class="w-10 h-5 bg-primary-container rounded-full relative flex items-center px-1">
+<div class="w-3.5 h-3.5 bg-white rounded-full translate-x-4"></div>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4 font-semibold text-primary">"Hours"</td>
+<td class="px-6 py-4"><span class="bg-slate-100 px-2 py-0.5 rounded text-[10px]">Contains</span></td>
+<td class="px-6 py-4 text-on-surface-variant">"We are open Mon-Fri 9am-6pm..."</td>
+<td class="px-6 py-4">
+<div class="w-10 h-5 bg-primary-container rounded-full relative flex items-center px-1">
+<div class="w-3.5 h-3.5 bg-white rounded-full translate-x-4"></div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- 4. Test Bot Area (Right Sticky) -->
+<div class="col-span-12 lg:col-span-4">
+<div class="sticky top-24 bg-white rounded-2xl shadow-2xl border border-outline-variant/20 flex flex-col h-[500px]">
+<div class="p-4 border-b border-outline-variant/10 flex items-center justify-between bg-primary-container rounded-t-2xl">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+<span class="font-bold text-white text-sm">Testing: Support_Bot_v2</span>
+</div>
+<span class="material-symbols-outlined text-white cursor-pointer hover:rotate-90 transition-transform">close</span>
+</div>
+<div class="flex-1 p-4 overflow-y-auto space-y-4 bg-surface-container-lowest">
+<div class="flex flex-col items-center py-4">
+<span class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest bg-surface-container-high px-3 py-1 rounded-full">Today</span>
+</div>
+<!-- Bot Message -->
+<div class="flex gap-2 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">smart_toy</span>
+</div>
+<div class="bg-surface-container-high p-3 rounded-2xl rounded-tl-none text-xs text-on-surface leading-relaxed">
+                                    Hello! I'm your BANTC Assistant. How can I help you with your WhatsApp campaigns today?
+                                </div>
+</div>
+<!-- User Message -->
+<div class="flex gap-2 max-w-[85%] ml-auto justify-end">
+<div class="bg-primary-container text-white p-3 rounded-2xl rounded-tr-none text-xs leading-relaxed">
+                                    Tell me about pricing.
+                                </div>
+</div>
+<!-- Bot Message (Matching Trigger) -->
+<div class="flex gap-2 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm">smart_toy</span>
+</div>
+<div class="bg-surface-container-high p-3 rounded-2xl rounded-tl-none text-xs text-on-surface leading-relaxed">
+                                    Our plans start at $49/mo for the Enterprise Lite tier. Would you like a detailed breakdown?
+                                </div>
+</div>
+</div>
+<div class="p-4 bg-white border-t border-outline-variant/10">
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-full py-3 px-5 text-sm focus:ring-2 focus:ring-primary-container/20" placeholder="Type a message..." type="text"/>
+<button class="absolute right-2 top-1.5 p-1.5 bg-primary-container text-white rounded-full">
+<span class="material-symbols-outlined text-sm">send</span>
+</button>
+</div>
+<p class="text-[10px] text-center mt-3 text-on-surface-variant italic">Changes to flow are reflected instantly in test.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Hidden as per rule for management screens, but defined for logic adherence if needed elsewhere) -->
+<!-- Suppression Logic: Suppressed for Management/Settings page -->
+</body></html>

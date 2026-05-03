@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BANTCinfirm | Agent Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#f8f9fa",
+                        "primary-container": "#003366",
+                        "inverse-surface": "#2e3132",
+                        "on-primary-container": "#799dd6",
+                        "on-primary-fixed-variant": "#1f477b",
+                        "primary-fixed-dim": "#a7c8ff",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-primary": "#ffffff",
+                        "on-background": "#191c1d",
+                        "on-secondary-container": "#445d80",
+                        "on-secondary-fixed-variant": "#2f486a",
+                        "tertiary-container": "#d0a600",
+                        "surface-container-highest": "#e1e3e4",
+                        "error": "#ba1a1a",
+                        "on-secondary": "#ffffff",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-container": "#bdd6ff",
+                        "outline-variant": "#c3c6d1",
+                        "surface-tint": "#3a5f94",
+                        "on-surface-variant": "#43474f",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed-dim": "#afc8f0",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary-fixed-variant": "#584400",
+                        "surface-container-high": "#e7e8e9",
+                        "primary": "#001e40",
+                        "tertiary-fixed": "#ffe08b",
+                        "surface": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#4f3d00",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#d5e3ff",
+                        "on-surface": "#191c1d",
+                        "secondary-fixed": "#d4e3ff",
+                        "surface-container": "#edeeef",
+                        "outline": "#737780",
+                        "on-tertiary-fixed": "#241a00",
+                        "inverse-primary": "#a7c8ff",
+                        "on-secondary-fixed": "#001c3a",
+                        "on-tertiary": "#ffffff",
+                        "tertiary": "#745b00",
+                        "secondary": "#476083",
+                        "on-primary-fixed": "#001b3c",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#f1c100",
+                        "surface-container-lowest": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-layering {
+            background: linear-gradient(135deg, #f8f9fa 0%, #f3f4f5 100%);
+        }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .sidebar-gradient {
+            background: linear-gradient(180deg, #001e40 0%, #003366 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-slate-100 dark:bg-slate-900 flex flex-col py-6 z-50">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded flex items-center justify-center text-tertiary shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight text-[#003366] dark:text-blue-400 font-headline">BANTCinfirm</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Enterprise Intelligence</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-[#003366] dark:hover:text-blue-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-3 border-l-4 border-[#FFCC00] bg-white dark:bg-slate-800 text-[#003366] dark:text-blue-300 font-semibold scale-[0.99] transition-transform" href="#">
+<span class="material-symbols-outlined mr-3" style="font-variation-settings: 'FILL' 1;">support_agent</span>
+<span class="font-medium">Agents</span>
+</a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-[#003366] dark:hover:text-blue-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">chat</span>
+<span class="font-medium">Inbox</span>
+</a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-[#003366] dark:hover:text-blue-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">campaign</span>
+<span class="font-medium">Campaigns</span>
+</a>
+<a class="flex items-center px-6 py-3 text-slate-500 dark:text-slate-400 hover:text-[#003366] dark:hover:text-blue-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="px-4 mt-auto">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary-container text-on-primary rounded font-bold shadow-md hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                Add Agent
+            </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-40 bg-white/60 dark:bg-slate-950/60 backdrop-blur-md flex justify-between items-center px-8 h-16 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-sm">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-high border-none rounded-lg text-sm focus:ring-2 focus:ring-[#003366]/20 transition-all w-64" placeholder="Search agents..." type="text"/>
+</div>
+<nav class="hidden md:flex gap-6 text-sm">
+<a class="text-slate-500 dark:text-slate-400 hover:text-[#003366] transition-all" href="#">Permissions</a>
+<a class="text-[#003366] dark:text-blue-400 border-b-2 border-[#003366] font-bold pb-1" href="#">Roles</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-[#003366] transition-all" href="#">Audit Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-px bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden lg:block">
+<p class="text-xs font-bold text-primary">Alex Chen</p>
+<p class="text-[10px] text-outline uppercase font-semibold">Admin</p>
+</div>
+<img alt="Admin Profile" class="w-8 h-8 rounded-full ring-2 ring-primary-fixed-dim" data-alt="professional portrait of a confident male executive with short hair in a modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0x_U2NWdTRkMkoH8H8N9vWyUyFFwlAanRVgr7b_Gvhf1DgTvkV_7igwbacZflDFWYfYLmEDxPYJRG-pY2YPL3p5yQAtgyR5OAGe0kdqgQgrSqnWiBOeIX1FG0vEzNs_joHwuAk8Q0It3KUn0pgXV2eNb8Fcv1-7wwsaqxQMYKsEF7QBnZOQ-7uVwuMgK3TEOP1slz-yvglzaplSyZYtafGJzDfoZO9x-xpsgLpUvSLySHY61n5k3f1owIGblVWf2bzIkHrK5GJCA"/>
+</div>
+</div>
+</header>
+<div class="pt-24 px-8 pb-12">
+<!-- Breadcrumbs & Title -->
+<div class="mb-8 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-2 text-xs text-outline font-medium mb-2">
+<span>Organization</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-primary-container font-bold">Agent Management</span>
+</div>
+<h2 class="text-3xl font-extrabold font-headline tracking-tight text-primary">Agent Directory</h2>
+<p class="text-on-surface-variant text-sm mt-1 max-w-xl font-body">Manage system access, define administrative roles, and monitor engagement across your enterprise intelligence fleet.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 bg-surface-container-lowest border border-outline-variant rounded font-semibold text-sm flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                        Filter Roles
+                    </button>
+<button class="px-5 py-2 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded font-bold text-sm shadow-xl flex items-center gap-2 hover:translate-y-[-1px] transition-all">
+<span class="material-symbols-outlined text-sm">person_add</span>
+                        Add New Agent
+                    </button>
+</div>
+</div>
+<!-- Dashboard Stats Grid (Asymmetric Density) -->
+<div class="grid grid-cols-12 gap-6 mb-10">
+<div class="col-span-12 lg:col-span-4 bg-primary-container rounded-xl p-6 text-white relative overflow-hidden shadow-2xl">
+<div class="relative z-10">
+<p class="text-on-primary-container text-xs font-bold uppercase tracking-wider mb-1">Active Intelligence</p>
+<h3 class="text-4xl font-extrabold font-headline">124</h3>
+<p class="text-on-primary-container text-sm mt-4 leading-relaxed font-body">Your agents are currently processing over <span class="text-tertiary font-bold">4.2k requests/hr</span> across all active campaigns.</p>
+</div>
+<div class="absolute -right-10 -bottom-10 opacity-10">
+<span class="material-symbols-outlined text-[180px]" style="font-variation-settings: 'FILL' 1;">hub</span>
+</div>
+</div>
+<div class="col-span-12 lg:col-span-8 grid grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<div class="w-10 h-10 rounded bg-secondary-container/30 flex items-center justify-center text-secondary mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield_person</span>
+</div>
+<p class="text-outline text-xs font-bold uppercase">Compliance Officers</p>
+<p class="text-2xl font-bold text-primary mt-1">12</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<div class="w-10 h-10 rounded bg-tertiary-fixed/30 flex items-center justify-center text-tertiary-container mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pending_actions</span>
+</div>
+<p class="text-outline text-xs font-bold uppercase">Invited Agents</p>
+<p class="text-2xl font-bold text-primary mt-1">08</p>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-outline-variant/10">
+<div class="w-10 h-10 rounded bg-error-container/30 flex items-center justify-center text-error mb-4">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">gpp_maybe</span>
+</div>
+<p class="text-outline text-xs font-bold uppercase">Suspended</p>
+<p class="text-2xl font-bold text-primary mt-1">02</p>
+</div>
+</div>
+</div>
+<!-- Agent List Table (Enterprise-Grade) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10 overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant/20">
+<tr>
+<th class="px-6 py-4 text-[10px] font-extrabold text-outline uppercase tracking-widest">Agent Detail</th>
+<th class="px-6 py-4 text-[10px] font-extrabold text-outline uppercase tracking-widest">Role</th>
+<th class="px-6 py-4 text-[10px] font-extrabold text-outline uppercase tracking-widest">Status</th>
+<th class="px-6 py-4 text-[10px] font-extrabold text-outline uppercase tracking-widest">Last Active</th>
+<th class="px-6 py-4 text-[10px] font-extrabold text-outline uppercase tracking-widest text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Agent Row 1 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Sarah Jenkins" class="w-full h-full object-cover" data-alt="professional portrait of a female executive with dark curly hair wearing a white blazer against a neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVj0ntUuDKisq91PQ3e8OwyYelultQtAgZG1JLbKqEn3I2OmEgn-Fe33nYpwjfTYiGbPbee0GlCFp6b55N7KOort_kfIM64f3saeQUWMamO0jzN2S-7W1nOaPIEdNmPn3Ptsv5MfWhICuDF2xpMv8MCntHX8XZy64XN4L5jInpLUI_GbEpOulDdV0yGTdgduIIEd0nfypyIv3WcIIm7Y7uiVFKFAq2FYFiARPy0twGE-u25tVHtvL7KbBHWoilj5WyHXrOGIxIhvA"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Sarah Jenkins</p>
+<p class="text-xs text-outline font-medium">s.jenkins@bantcinfirm.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded bg-secondary-container text-on-secondary-fixed-variant text-[11px] font-extrabold uppercase">Support Lead</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-semibold text-primary">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">2 mins ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary-fixed rounded transition-all">Edit Permissions</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Agent Row 2 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="Michael Vane" class="w-full h-full object-cover" data-alt="close-up portrait of a professional man with short beard and glasses wearing a dark suit in a corporate environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCV3-h_KANgqxt4Pgod-X63i2g3iJLD-kgX0c12Ww5CbDeP6NmVLlxJTZQxD6SOV73cSMm1mRJ3keZoYjBAFhjgRj2S6WSCwPvOLswkzGahfnJNh80NMevaCV9nalZ-vltq7jDR5tNkqojmx0HsiCbOw8kJkb0LXc2YsdyrXM0JvqeD8MHAKgil64oqMY3YpZIDubK5oB4vEC6QS-w7llV-FCXVTTL2vFIU2YEc7gd59cAUCRfuHGefpIGa66Fs9Bz2makGGFQK3mo"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Michael Vane</p>
+<p class="text-xs text-outline font-medium">m.vane@bantcinfirm.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded bg-tertiary-fixed text-on-tertiary-fixed-variant text-[11px] font-extrabold uppercase">Admin</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-semibold text-primary">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">1 hour ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary-fixed rounded transition-all">Edit Permissions</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Agent Row 3 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-outline">
+<span class="material-symbols-outlined text-xl">person</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Jessica Thorne</p>
+<p class="text-xs text-outline font-medium">j.thorne@external.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant text-[11px] font-extrabold uppercase">Agent</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-amber-400"></span>
+<span class="text-xs font-semibold text-primary">Invited</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">Never</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary-fixed rounded transition-all">Edit Permissions</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Agent Row 4 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 grayscale">
+<img alt="Elena Rodriguez" class="w-full h-full object-cover" data-alt="side profile of a professional woman with brown hair looking focused on a laptop in a bright office space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwZW0SfLdsLjQ_xZlLv0QT0ilajstd4TIFzU93VtPBT4__RnwLydWMASu3lzhDOlLNmzMTyC0kU5PjSMX0cxQCY6g5YqD4rOhCDvhyBqYiT9hh9ibITdjfz7surC2csWRjYuyHJCbRfU_hpKEZFjbbaaVoTZZbsUaS3YcxmM3XNYUt2vVhtiowO8PYFs_0FKq2UiUh9ylJIalT4QcQMzEUYXPZCX6YYKJlNhsXzUg4bWKQdmoh1hmNy_sarqGKvBPmW7DnlOsYs6E"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">Elena Rodriguez</p>
+<p class="text-xs text-outline font-medium">e.rodriguez@bantcinfirm.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded bg-inverse-surface text-inverse-on-surface text-[11px] font-extrabold uppercase">Compliance Officer</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-xs font-semibold text-primary">Suspended</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">14 days ago</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary-fixed rounded transition-all">Edit Permissions</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Agent Row 5 -->
+<tr class="hover:bg-surface-container transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0">
+<img alt="David Park" class="w-full h-full object-cover" data-alt="portrait of a young man with a slight smile wearing a simple grey t-shirt against a clean wall background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxrR3bRFoQof8oQMUUrjcoC9alJCcm60LnZeaOcVTJHe8gr8-waeNul_k7D7eVpmaZ1z0IrJJv3oEbKnBjzMnErB93QRZQvV59zzDJhnnSAlGYnNZEu1YXHZYsuJ1c3oyc7w4_er-TG7JB5q_Q10wPv_lvtiNcaV_HsD2krAIx7coMgxgYEkhkaRTw0qrQbdChYMbmoDnkpFkrYuuy13oTtCIgwjucFx8FuK7xaEDwzW1HtrK1RalwweuePpgyIEAIGbMZLou4V9w"/>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">David Park</p>
+<p class="text-xs text-outline font-medium">d.park@bantcinfirm.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-1 rounded bg-surface-container-highest text-on-surface-variant text-[11px] font-extrabold uppercase">Agent</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-semibold text-primary">Active</span>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-medium text-on-surface-variant">Just now</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="px-3 py-1.5 text-xs font-bold text-primary hover:bg-primary-fixed rounded transition-all">Edit Permissions</button>
+<button class="p-1.5 text-error hover:bg-error-container rounded transition-all">
+<span class="material-symbols-outlined text-lg">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="bg-surface-container-low px-6 py-4 flex justify-between items-center">
+<p class="text-xs text-on-surface-variant font-medium">Showing 1 to 5 of 124 agents</p>
+<div class="flex gap-2">
+<button class="p-1.5 rounded bg-surface-container-highest text-outline hover:text-primary transition-colors disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-3 py-1.5 rounded bg-primary-container text-on-primary text-xs font-bold">1</button>
+<button class="px-3 py-1.5 rounded bg-surface-container-highest text-outline text-xs font-bold hover:bg-outline-variant/30 transition-all">2</button>
+<button class="px-3 py-1.5 rounded bg-surface-container-highest text-outline text-xs font-bold hover:bg-outline-variant/30 transition-all">3</button>
+<button class="p-1.5 rounded bg-surface-container-highest text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Permission Insights -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="md:col-span-2 bg-surface-container-low rounded-xl p-8 border border-outline-variant/10">
+<h4 class="text-xl font-bold font-headline text-primary mb-4">Security Overview</h4>
+<div class="flex items-start gap-8">
+<div class="flex-1">
+<p class="text-sm text-on-surface-variant leading-relaxed mb-6 font-body">Global security policies are currently enforced at the organization level. Any changes to compliance officer roles will trigger an immediate audit log entry and notification to the root administrator.</p>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded shadow-sm flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div>
+<p class="text-[10px] font-bold text-outline uppercase">2FA Adoption</p>
+<p class="text-lg font-bold text-primary">98.2%</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded shadow-sm flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">security</span>
+<div>
+<p class="text-[10px] font-bold text-outline uppercase">Pending Audits</p>
+<p class="text-lg font-bold text-primary">04</p>
+</div>
+</div>
+</div>
+</div>
+<div class="hidden lg:block w-48 h-48 bg-primary rounded-xl relative overflow-hidden flex-shrink-0">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-container to-primary opacity-90"></div>
+<img alt="Cybersecurity" class="absolute inset-0 object-cover opacity-30 mix-blend-overlay" data-alt="close-up of a high-tech server room with blue glowing lights and hardware components" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABvcTU4qJPKOXTpOYu75iesv6mQd1eWr5Eovtk-ZB_qPf2qmlkmDv1Ow_0IGtNBgFhLklHhfBFTIK4PYQfgsnGWp-zl_umlGNZsy2zcBl8Ve25UI-GijjKgcGAgQ-mcRqPuxt3YsEyhXKzHupA3Aocew7aWsCH20cYPPWf5tKxG8k9xZz6WZ94f6Fci_igsJEVun_SB-PYphvB7mFYt3DpSMtBEeyhmOeqrd6WFLOUaz4gN0abmuJBZHoGp1IEWfkAg-RZpkzQumE"/>
+<div class="absolute inset-0 flex flex-col justify-center items-center p-4 text-center">
+<span class="material-symbols-outlined text-tertiary mb-2">lock_open</span>
+<p class="text-[10px] font-bold text-on-primary-container uppercase tracking-tighter">Security Grade</p>
+<p class="text-3xl font-extrabold text-white">A+</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-gradient-to-br from-tertiary to-tertiary-container rounded-xl p-6 text-on-tertiary shadow-xl relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="text-lg font-extrabold font-headline mb-2">Quick Invite</h4>
+<p class="text-sm font-medium opacity-90 mb-6">Send a batch invitation to new compliance agents via domain verification.</p>
+<div class="space-y-4">
+<input class="w-full bg-white/20 border-none rounded-lg py-2 px-3 text-sm placeholder:text-white/60 focus:ring-2 focus:ring-white/40 transition-all" placeholder="agent-emails@domain.com" type="text"/>
+<button class="w-full bg-on-tertiary text-tertiary font-bold py-2.5 rounded shadow-lg hover:bg-opacity-90 transition-all text-sm uppercase tracking-wide">Generate Invites</button>
+</div>
+</div>
+<div class="absolute top-0 right-0 p-4 opacity-20">
+<span class="material-symbols-outlined text-6xl">send</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Suppression Rule Applied (Focused detail screen) -->
+<!-- Not rendering FAB because this is a management/list screen where explicit buttons are preferred -->
+</body></html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bulk Sender - BANTCinfirm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container": "#edeeef",
+                "primary-container": "#003366",
+                "primary-fixed-dim": "#a7c8ff",
+                "on-background": "#191c1d",
+                "on-tertiary-container": "#4f3d00",
+                "background": "#f8f9fa",
+                "on-primary-fixed": "#001b3c",
+                "on-error-container": "#93000a",
+                "surface": "#f8f9fa",
+                "inverse-primary": "#a7c8ff",
+                "surface-bright": "#f8f9fa",
+                "error-container": "#ffdad6",
+                "on-primary-container": "#799dd6",
+                "outline-variant": "#c3c6d1",
+                "surface-tint": "#3a5f94",
+                "surface-container-lowest": "#ffffff",
+                "inverse-surface": "#2e3132",
+                "tertiary-fixed": "#ffe08b",
+                "on-tertiary-fixed": "#241a00",
+                "primary-fixed": "#d5e3ff",
+                "surface-dim": "#d9dadb",
+                "surface-variant": "#e1e3e4",
+                "tertiary-fixed-dim": "#f1c100",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f3f4f5",
+                "tertiary": "#745b00",
+                "secondary-fixed": "#d4e3ff",
+                "on-secondary-fixed-variant": "#2f486a",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#d0a600",
+                "on-error": "#ffffff",
+                "on-secondary-fixed": "#001c3a",
+                "on-tertiary-fixed-variant": "#584400",
+                "inverse-on-surface": "#f0f1f2",
+                "primary": "#001e40",
+                "on-surface-variant": "#43474f",
+                "error": "#ba1a1a",
+                "outline": "#737780",
+                "secondary": "#476083",
+                "on-primary-fixed-variant": "#1f477b",
+                "secondary-container": "#bdd6ff",
+                "secondary-fixed-dim": "#afc8f0",
+                "on-tertiary": "#ffffff",
+                "surface-container-highest": "#e1e3e4",
+                "surface-container-high": "#e7e8e9",
+                "on-secondary-container": "#445d80",
+                "on-surface": "#191c1d"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .brand-font { font-family: 'Manrope', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar (Authority Source: JSON) -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f3f4f5] dark:bg-slate-950 flex flex-col gap-2 p-4 pt-20 z-40">
+<div class="mb-8 px-4">
+<h1 class="font-['Manrope'] font-extrabold text-[#003366] dark:text-blue-400 text-2xl">BANTCinfirm</h1>
+<p class="text-xs text-slate-500 font-medium tracking-wider">Enterprise Intelligence</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-['Inter'] text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-[#003366] dark:text-blue-300 rounded-lg py-3 px-4 border-l-4 border-[#FFCC00] shadow-sm select-none transition-all duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send_money</span>
+<span class="font-['Inter'] text-sm font-medium">Bulk Sender</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-['Inter'] text-sm font-medium">Chatbot</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+<span class="font-['Inter'] text-sm font-medium">Agent Console</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">gavel</span>
+<span class="font-['Inter'] text-sm font-medium">Compliance</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Inter'] text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-4 bg-[#003366] rounded-xl text-white">
+<p class="text-xs opacity-80 mb-2 font-medium">Current Tier: Pro</p>
+<button class="w-full bg-[#FFCC00] text-[#001b3c] py-2 rounded-lg font-bold text-sm hover:opacity-90 transition-opacity">Upgrade Plan</button>
+</div>
+</aside>
+<!-- TopNavBar (Authority Source: JSON) -->
+<header class="fixed top-0 w-full z-50 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md shadow-sm flex justify-between items-center px-6 h-16 ml-0 md:pl-72">
+<div class="flex items-center gap-4">
+<span class="text-xl font-bold tracking-tight text-[#003366] dark:text-blue-400 brand-font">Bulk Message Center</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-slate-50 p-2 rounded-full transition-colors">settings</span>
+</div>
+<div class="h-8 w-8 rounded-full bg-slate-200 overflow-hidden ring-2 ring-[#003366]/10">
+<img alt="User profile avatar" data-alt="Professional corporate headshot of a male executive in a blue suit with soft office lighting background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpvHSCuebx9ukNyqKlNaSFlT2YToctEvQp9FcaS2uOE8YNLrF0vo-kuZdEe7SlLtJAoNkUbyCv51vADZ3t--k3rO-6DAognD8Hsm6HORDlyhpsZw4G9qiQNLPVnD00HbKmgQu2xmA9UNGkj-b--tV2yYsuQSQy3rphWcIkoEu8BpPaLEjctWE7gXEqte1br8F3JW0VezAdXT1l6-gbVqpuGkmE1cWZG6yqDin5qqgji7a3bj-BOQIt6gju8OAqYkJL7uAV1Nc5ByQ"/>
+</div>
+</div>
+</header>
+<main class="ml-64 pt-24 p-8 min-h-screen">
+<div class="max-w-7xl mx-auto">
+<!-- Hero Header Section -->
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<h2 class="text-3xl font-extrabold text-primary mb-2">Campaign Orchestrator</h2>
+<p class="text-on-surface-variant max-w-2xl">Execute high-volume WhatsApp campaigns with architectural precision and guaranteed Meta policy compliance.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 bg-surface-container-highest font-semibold rounded-md text-primary hover:bg-surface-variant transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">file_download</span>
+                        Export Reports
+                    </button>
+<button class="px-6 py-2.5 bg-gradient-to-br from-[#001e40] to-[#003366] text-on-primary font-bold rounded-md shadow-lg shadow-primary/20 flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">add_circle</span>
+                        New Campaign
+                    </button>
+</div>
+</div>
+<!-- Main Asymmetric Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Campaign Creation & Compliance (Bento Style) -->
+<div class="col-span-12 lg:col-span-8 space-y-8">
+<!-- Campaign Step-by-Step -->
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-0 relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full -mr-16 -mt-16"></div>
+<h3 class="text-xl font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#FFCC00]">assignment_add</span>
+                            Campaign Configuration
+                        </h3>
+<div class="grid md:grid-cols-2 gap-8">
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-semibold text-primary mb-2">Recipient Database (.csv / .xls)</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center bg-surface-container-low hover:bg-surface-container-high transition-all group cursor-pointer">
+<span class="material-symbols-outlined text-4xl text-outline group-hover:text-primary transition-colors mb-2">cloud_upload</span>
+<p class="text-sm font-medium text-on-surface-variant text-center">Drag and drop your contact list or <span class="text-primary underline">browse</span></p>
+<p class="text-xs text-outline mt-1 italic">Maximum 50,000 rows per campaign</p>
+</div>
+</div>
+<div>
+<label class="block text-sm font-semibold text-primary mb-2">Select Message Template</label>
+<select class="w-full bg-surface-container-high border-0 rounded-md py-3 px-4 focus:ring-2 focus:ring-primary/20 font-medium text-on-surface">
+<option>Select a Meta-approved template...</option>
+<option>Utility: Order Confirmation #BANTC-293</option>
+<option>Marketing: Seasonal Flash Sale (Global)</option>
+<option>Authentication: OTP Verification Request</option>
+</select>
+<p class="text-xs text-green-600 font-medium mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">verified</span> Verified by Meta Business Suite
+                                    </p>
+</div>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-sm font-semibold text-primary mb-2">Dispatch Schedule</label>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-high p-3 rounded-md border border-transparent hover:border-primary/20 cursor-pointer transition-all">
+<p class="text-[10px] uppercase font-bold text-outline-variant mb-1">Send Now</p>
+<p class="text-sm font-bold text-primary flex items-center gap-2"><span class="material-symbols-outlined text-lg">bolt</span> Immediate</p>
+</div>
+<div class="bg-surface-container-lowest border-2 border-primary/20 p-3 rounded-md cursor-pointer transition-all">
+<p class="text-[10px] uppercase font-bold text-primary mb-1">Scheduled</p>
+<p class="text-sm font-bold text-primary flex items-center gap-2"><span class="material-symbols-outlined text-lg">event</span> Set Date/Time</p>
+</div>
+</div>
+<input class="mt-3 w-full bg-surface-container-high border-0 rounded-md py-2 px-3 text-sm font-medium focus:ring-2 focus:ring-primary/20" type="datetime-local"/>
+</div>
+<!-- Compliance Guardrail -->
+<div class="bg-tertiary-container/10 border-l-4 border-tertiary p-5 rounded-r-xl">
+<h4 class="text-sm font-extrabold text-on-tertiary-container flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-xl">gavel</span>
+                                        Real-time Policy Guard
+                                    </h4>
+<ul class="space-y-2 text-xs font-medium text-on-tertiary-container">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-green-600 text-sm mt-0.5">check_circle</span>
+<span>Template status: <strong class="font-bold">Active &amp; Approved</strong></span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-green-600 text-sm mt-0.5">check_circle</span>
+<span>Recipient format validation: <strong class="font-bold">Passed</strong></span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-tertiary text-sm mt-0.5">info</span>
+<span>Warning: 12 recipients have <strong class="font-bold">opted-out</strong> recently.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Campaigns Table -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 border-b border-surface-container-high flex justify-between items-center">
+<h3 class="text-lg font-bold text-primary">Deployment Registry</h3>
+<button class="text-sm font-bold text-primary-container flex items-center gap-1 hover:underline">
+                                View Full History <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-6 py-4 text-xs font-bold text-outline-variant uppercase tracking-wider">Campaign Identity</th>
+<th class="px-6 py-4 text-xs font-bold text-outline-variant uppercase tracking-wider">Volume</th>
+<th class="px-6 py-4 text-xs font-bold text-outline-variant uppercase tracking-wider">Performance</th>
+<th class="px-6 py-4 text-xs font-bold text-outline-variant uppercase tracking-wider">Status</th>
+<th class="px-6 py-4"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-primary">Q4 Logistics Update</p>
+<p class="text-[11px] text-on-surface-variant font-medium">Oct 24, 2023 • 14:30 GMT</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-primary">12,450</p>
+<p class="text-[11px] text-on-surface-variant">Validated Recipients</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div>
+<p class="text-sm font-bold text-primary">98.2%</p>
+<p class="text-[11px] text-on-surface-variant">Delivered</p>
+</div>
+<div class="w-px h-6 bg-outline-variant"></div>
+<div>
+<p class="text-sm font-bold text-green-600">84.1%</p>
+<p class="text-[11px] text-on-surface-variant">Read</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-green-100 text-green-800 uppercase tracking-tighter">
+                                                Completed
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<p class="text-sm font-bold text-primary">VIP Exclusive - Flash</p>
+<p class="text-[11px] text-on-surface-variant font-medium">Oct 23, 2023 • 09:15 GMT</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium text-primary">45,000</p>
+<p class="text-[11px] text-on-surface-variant">Validated Recipients</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-4">
+<div>
+<p class="text-sm font-bold text-primary">100%</p>
+<p class="text-[11px] text-on-surface-variant">Queueing</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-[#ffe08b] text-[#241a00] uppercase tracking-tighter">
+                                                Scheduled
+                                            </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined text-outline">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Right Column: Campaign Preview (Mockup) -->
+<div class="col-span-12 lg:col-span-4 space-y-8">
+<section class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border-0 sticky top-24">
+<h3 class="text-xl font-bold text-primary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">visibility</span>
+                            Live Preview
+                        </h3>
+<!-- Phone Mockup -->
+<div class="relative mx-auto w-64 h-[500px] bg-slate-900 rounded-[3rem] border-[8px] border-slate-800 shadow-2xl p-2 overflow-hidden">
+<!-- Phone Notch -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-slate-800 rounded-b-2xl z-10"></div>
+<!-- Phone Screen -->
+<div class="h-full w-full bg-[#E5DDD5] rounded-[2.5rem] overflow-hidden flex flex-col">
+<!-- WhatsApp Header -->
+<div class="bg-[#075E54] p-4 pt-10 text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">arrow_back</span>
+<div class="h-8 w-8 rounded-full bg-slate-300">
+<img alt="Brand Logo" class="h-full w-full object-cover rounded-full" data-alt="BANTCinfirm corporate logo minimalist icon on a clean white circular background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPYHXt8T-BJSckK1XbpOOE_L5cGxLZNQikBEItP8IrvWpoVG_TlSHPj6pnYUL22KgfEVXnHhbPP57K4pZ4ZH8EJlqS-tCnUNLQvbCU7cGwaezORg9TqeAFTH0uhA45zZv6fAinwwNeEPRoTKwSkjvieH5ZRK7mbu12ZYIcnYyg5NsjFGd4cBC__-RS1PTqqntQYjLkq03TozdpA4NYtKTKPUfCfMxND4TmgVLcKRQi-kFfqSfNSv61WLDuN0QOx4jyli_2-XwGmL8"/>
+</div>
+<div>
+<p class="text-[10px] font-bold">BANTCinfirm Official</p>
+<p class="text-[8px] opacity-70">Enterprise Verified</p>
+</div>
+</div>
+<!-- Chat Area -->
+<div class="flex-1 p-3 space-y-4">
+<div class="bg-white rounded-lg p-3 shadow-sm relative">
+<p class="text-[10px] font-bold text-primary mb-1">Q4 Logistics Update</p>
+<p class="text-[11px] text-slate-800 leading-tight">Hello, your shipment #BANTC-293 is arriving tomorrow between 9 AM and 11 AM.</p>
+<p class="text-[9px] text-slate-400 mt-2 text-right">14:30 ✓✓</p>
+<!-- WhatsApp Action Buttons -->
+<div class="mt-3 border-t border-slate-100 pt-2 flex flex-col gap-1">
+<button class="w-full py-1 text-[10px] font-bold text-blue-600 bg-slate-50 rounded">Track Shipment</button>
+<button class="w-full py-1 text-[10px] font-bold text-blue-600 bg-slate-50 rounded">Contact Support</button>
+</div>
+</div>
+<div class="flex justify-center">
+<p class="bg-blue-50 text-[8px] px-3 py-1 rounded-full text-blue-800 font-medium">Opt-out: Text 'STOP' to unsubscribe</p>
+</div>
+</div>
+<!-- WhatsApp Input (Fake) -->
+<div class="p-2 bg-white flex items-center gap-2">
+<div class="flex-1 bg-slate-50 h-6 rounded-full border border-slate-200"></div>
+<div class="h-6 w-6 bg-[#128C7E] rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xs">mic</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-8 space-y-4">
+<div class="p-4 bg-surface-container-high rounded-lg">
+<p class="text-[11px] font-bold text-outline-variant uppercase mb-2">Meta Policy Status</p>
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-primary">Opt-out Inclusion</span>
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+</div>
+<div class="flex items-center justify-between mt-2">
+<span class="text-xs font-bold text-primary">Brand Authentication</span>
+<span class="material-symbols-outlined text-green-600">check_circle</span>
+</div>
+</div>
+<p class="text-[10px] text-on-surface-variant italic leading-relaxed">Preview displays standard high-density layout. Actual rendering may vary by device OS version.</p>
+</div>
+</section>
+</div>
+</div>
+<!-- Dashboard Analytics Quick-View (High-End Asymmetry) -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-primary p-6 rounded-xl text-white md:col-span-2 flex flex-col justify-between overflow-hidden relative">
+<span class="material-symbols-outlined absolute -right-4 -bottom-4 text-white/5 text-9xl">analytics</span>
+<div>
+<p class="text-xs font-bold uppercase tracking-widest opacity-70 mb-1">Global Success Rate</p>
+<h4 class="text-4xl font-extrabold">99.4%</h4>
+</div>
+<div class="mt-8 flex items-end gap-2">
+<div class="w-2 h-8 bg-tertiary"></div>
+<div class="w-2 h-12 bg-white/20"></div>
+<div class="w-2 h-16 bg-white/40"></div>
+<div class="w-2 h-10 bg-white/20"></div>
+<div class="w-2 h-20 bg-tertiary"></div>
+<p class="text-xs font-medium ml-4 pb-1">Performance trend rising +4.2%</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-t-4 border-tertiary">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Policy Blocks</p>
+<h4 class="text-3xl font-extrabold text-primary">0</h4>
+<p class="text-xs font-medium text-green-600 mt-2">100% Compliance Score</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-2">Total Monthly Messages</p>
+<h4 class="text-3xl font-extrabold text-primary">1.2M</h4>
+<p class="text-xs font-medium text-primary-container mt-2">Tier 4 Authority Status</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Contextual FAB Suppression: Hiding as it's a Task-Focused Page -->
+</body></html>

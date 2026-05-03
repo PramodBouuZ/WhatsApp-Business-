@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login | BANTCinfirm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container": "#edeeef",
+              "primary-container": "#003366",
+              "primary-fixed-dim": "#a7c8ff",
+              "on-background": "#191c1d",
+              "on-tertiary-container": "#4f3d00",
+              "background": "#f8f9fa",
+              "on-primary-fixed": "#001b3c",
+              "on-error-container": "#93000a",
+              "surface": "#f8f9fa",
+              "inverse-primary": "#a7c8ff",
+              "surface-bright": "#f8f9fa",
+              "error-container": "#ffdad6",
+              "on-primary-container": "#799dd6",
+              "outline-variant": "#c3c6d1",
+              "surface-tint": "#3a5f94",
+              "surface-container-lowest": "#ffffff",
+              "inverse-surface": "#2e3132",
+              "tertiary-fixed": "#ffe08b",
+              "on-tertiary-fixed": "#241a00",
+              "primary-fixed": "#d5e3ff",
+              "surface-dim": "#d9dadb",
+              "surface-variant": "#e1e3e4",
+              "tertiary-fixed-dim": "#f1c100",
+              "on-primary": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "tertiary": "#745b00",
+              "secondary-fixed": "#d4e3ff",
+              "on-secondary-fixed-variant": "#2f486a",
+              "on-secondary": "#ffffff",
+              "tertiary-container": "#d0a600",
+              "on-error": "#ffffff",
+              "on-secondary-fixed": "#001c3a",
+              "on-tertiary-fixed-variant": "#584400",
+              "inverse-on-surface": "#f0f1f2",
+              "primary": "#001e40",
+              "on-surface-variant": "#43474f",
+              "error": "#ba1a1a",
+              "outline": "#737780",
+              "secondary": "#476083",
+              "on-primary-fixed-variant": "#1f477b",
+              "secondary-container": "#bdd6ff",
+              "secondary-fixed-dim": "#afc8f0",
+              "on-tertiary": "#ffffff",
+              "surface-container-highest": "#e1e3e4",
+              "surface-container-high": "#e7e8e9",
+              "on-secondary-container": "#445d80",
+              "on-surface": "#191c1d"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .auth-gradient {
+            background: linear-gradient(135deg, #001e40 0%, #003366 100%);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased min-h-screen flex items-center justify-center p-4">
+<!-- Auth Shell Suppression: Nav is hidden for focused transactional flow -->
+<main class="w-full max-w-[1200px] grid grid-cols-1 lg:grid-cols-12 min-h-[720px] bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_12px_32px_rgba(0,27,60,0.08)]">
+<!-- Left Column: Branding & Messaging (Architectural Precision) -->
+<div class="hidden lg:flex lg:col-span-5 auth-gradient flex-col justify-between p-12 relative overflow-hidden">
+<!-- Decorative Grain/Texture -->
+<div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCllU53UO2nZmFXrwGSMYt7tr35GdR-Ol4uNfWcM-mTvO57MzPdEvBbmDUFUjP6J_tAFh17EZmjX6Apd_FudsPiU5tVrO9SpDQFyIrsA_55vxFHZyqiOx3hS4W0LnVjF3XMK9hxoYreBUcjHT7FE1GErWaGUuEaIt5KBp1PYHT_cPABgxOBrLIjN7bodrnUYjNtcASt_oAxM4lqHAOFbXYaJg0JvYRRV8fyjUTWGxWxBbY1936FkCCvmXT1xjDWwguBe-d50Cedzis');"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-12">
+<div class="w-10 h-10 bg-tertiary flex items-center justify-center rounded-lg">
+<span class="material-symbols-outlined text-on-tertiary-fixed" data-icon="hub">hub</span>
+</div>
+<span class="font-headline font-extrabold text-2xl tracking-tight text-white">BANTCinfirm</span>
+</div>
+<h1 class="font-headline font-extrabold text-5xl leading-tight text-white mb-6">
+                    Enterprise Intelligence for <span class="text-tertiary-fixed-dim">WhatsApp Meta</span>
+</h1>
+<p class="text-on-primary-container text-lg max-w-md font-medium leading-relaxed">
+                    The world's most advanced multi-tenant platform for managing enterprise-scale communication and conversational AI.
+                </p>
+</div>
+<div class="relative z-10 space-y-8">
+<div class="grid grid-cols-2 gap-6">
+<div class="bg-primary/40 backdrop-blur-md p-6 rounded-xl border border-white/10">
+<span class="material-symbols-outlined text-tertiary mb-2" data-icon="security">security</span>
+<p class="text-white font-semibold text-sm">Enterprise Grade Security</p>
+</div>
+<div class="bg-primary/40 backdrop-blur-md p-6 rounded-xl border border-white/10">
+<span class="material-symbols-outlined text-tertiary mb-2" data-icon="cloud_done">cloud_done</span>
+<p class="text-white font-semibold text-sm">99.9% Uptime SLA</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs text-on-primary-container uppercase tracking-widest font-bold">
+<span>Multi-Tenant Architecture</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span>Meta Business Partner</span>
+</div>
+</div>
+<!-- Subtle background branding element -->
+<div class="absolute -bottom-20 -left-20 w-80 h-80 bg-tertiary/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Right Column: Auth Forms -->
+<div class="lg:col-span-7 flex flex-col p-8 md:p-16 lg:p-24 justify-center bg-white relative">
+<div class="max-w-[440px] w-full mx-auto">
+<!-- Header -->
+<header class="mb-10">
+<div class="lg:hidden flex items-center gap-2 mb-8">
+<span class="font-headline font-extrabold text-xl tracking-tight text-primary">BANTCinfirm</span>
+</div>
+<h2 class="font-headline font-bold text-3xl text-primary mb-2">Welcome Back</h2>
+<p class="text-on-surface-variant font-medium">Please enter your credentials to access your organization's workspace.</p>
+</header>
+<!-- Form Section -->
+<form class="space-y-6">
+<!-- Tenant/Org ID -->
+<div>
+<label class="block font-label text-sm font-semibold text-primary mb-2">Organization ID or Domain</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="domain">domain</span>
+<input class="w-full pl-12 pr-4 py-3.5 bg-surface-container-high border-none rounded-lg focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-200 text-on-surface placeholder:text-outline font-body" placeholder="acme-inc.bantcinfirm.com" type="text"/>
+</div>
+</div>
+<!-- Email -->
+<div>
+<label class="block font-label text-sm font-semibold text-primary mb-2">Email Address</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="alternate_email">alternate_email</span>
+<input class="w-full pl-12 pr-4 py-3.5 bg-surface-container-high border-none rounded-lg focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-200 text-on-surface placeholder:text-outline font-body" placeholder="name@company.com" type="email"/>
+</div>
+</div>
+<!-- Password -->
+<div>
+<div class="flex justify-between items-center mb-2">
+<label class="block font-label text-sm font-semibold text-primary">Password</label>
+<a class="text-xs font-bold text-primary hover:text-secondary-fixed-variant transition-colors" href="#">Forgot Password?</a>
+</div>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" data-icon="lock">lock</span>
+<input class="w-full pl-12 pr-12 py-3.5 bg-surface-container-high border-none rounded-lg focus:ring-2 focus:ring-primary/20 focus:bg-surface-container-lowest transition-all duration-200 text-on-surface placeholder:text-outline font-body" placeholder="••••••••" type="password"/>
+<button class="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="visibility">visibility</span>
+</button>
+</div>
+</div>
+<!-- Login Button -->
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold rounded-lg shadow-lg shadow-primary/20 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200 flex items-center justify-center gap-2" type="submit">
+                        Sign In to Console
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Divider -->
+<div class="relative my-10 flex items-center">
+<div class="flex-grow border-t border-outline-variant/30"></div>
+<span class="flex-shrink mx-4 text-xs font-bold text-outline uppercase tracking-widest">Or Continue With</span>
+<div class="flex-grow border-t border-outline-variant/30"></div>
+</div>
+<!-- Social Logins -->
+<div class="grid grid-cols-2 gap-4 mb-10">
+<button class="flex items-center justify-center gap-3 px-4 py-3 bg-surface-container-lowest border border-outline-variant/50 rounded-lg hover:bg-surface-container-high transition-colors font-semibold text-on-surface-variant text-sm">
+<img alt="Google" class="w-5 h-5" data-alt="Official Google multicolor G logo isolated on white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZuU9XEKVLUw9-Sq-8Z1ZegyumY4Y5iwbaBjQWmQhi8xznp9tgyJ8MgG0aNrcJ_kADx9reqYgeLVeRnTZqtR68x1Jrvcn5nsJE5UW1J2NUYz-4XzBegpUAzUNMUpFm5Zen8yLSJ7RiQ_UwpaVJ8uIK4ObeClOG0e4EIUAT573otS0sJ2YEmLzYMwQoQ2sgW3ED2M6T_dQ8ln3HbR5Q-Ld_cPAiaGeZHrfcfCqIWNzSUf63uSWr8DtuxvA2cGB4LVvEPZvQZVgWD3I"/>
+                        Google
+                    </button>
+<button class="flex items-center justify-center gap-3 px-4 py-3 bg-surface-container-lowest border border-outline-variant/50 rounded-lg hover:bg-surface-container-high transition-colors font-semibold text-on-surface-variant text-sm">
+<img alt="Meta" class="w-5 h-5" data-alt="Modern blue Meta Facebook logo circle icon isolated on white" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDt3ZWou4fmglqdCwgVCXTBRtZ_ii46ZivMKqEKK74AqKVH8a0CaEeluEPcrrbhNEMLPxUfSYi5BjYyzR0VmOXm76OPtZfWeyWmQ-LWPS89NJgLxnttxo3WhA5Zsbbg4RScM-uaQEJmu0U1r8d0RzAdQgeoZ8bNkjlT5zVIEEqcNsit7jO8lVgqmcNpLIP9-_unQngeZSGFUYGVL9PLdJrS4a8j0cvAZgw-imJCsBQZ-vW6WEo5kooDHON2CQtVW1p2TbwqSlNd5T4"/>
+                        Meta
+                    </button>
+</div>
+<!-- Footer Links -->
+<footer class="text-center space-y-6">
+<p class="text-on-surface-variant text-sm font-medium">
+                        Don't have an account? 
+                        <a class="text-primary font-bold hover:underline decoration-tertiary decoration-2 underline-offset-4" href="#">Create a new tenant</a>
+</p>
+<div class="flex justify-center items-center gap-6 text-xs font-bold text-outline">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<a class="hover:text-primary transition-colors" href="#">Contact Support</a>
+</div>
+</footer>
+</div>
+</div>
+</main>
+<!-- Background Decorative Element (Asymmetric) -->
+<div class="fixed top-0 right-0 -z-10 w-1/3 h-1/3 bg-tertiary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 -z-10 w-1/4 h-1/4 bg-primary/5 rounded-full blur-[100px] pointer-events-none"></div>
+</body></html>

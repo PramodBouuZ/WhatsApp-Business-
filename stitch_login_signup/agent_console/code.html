@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Agent Console | BANTCinfirm</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container": "#edeeef",
+                "primary-container": "#003366",
+                "primary-fixed-dim": "#a7c8ff",
+                "on-background": "#191c1d",
+                "on-tertiary-container": "#4f3d00",
+                "background": "#f8f9fa",
+                "on-primary-fixed": "#001b3c",
+                "on-error-container": "#93000a",
+                "surface": "#f8f9fa",
+                "inverse-primary": "#a7c8ff",
+                "surface-bright": "#f8f9fa",
+                "error-container": "#ffdad6",
+                "on-primary-container": "#799dd6",
+                "outline-variant": "#c3c6d1",
+                "surface-tint": "#3a5f94",
+                "surface-container-lowest": "#ffffff",
+                "inverse-surface": "#2e3132",
+                "tertiary-fixed": "#ffe08b",
+                "on-tertiary-fixed": "#241a00",
+                "primary-fixed": "#d5e3ff",
+                "surface-dim": "#d9dadb",
+                "surface-variant": "#e1e3e4",
+                "tertiary-fixed-dim": "#f1c100",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f3f4f5",
+                "tertiary": "#745b00",
+                "secondary-fixed": "#d4e3ff",
+                "on-secondary-fixed-variant": "#2f486a",
+                "on-secondary": "#ffffff",
+                "tertiary-container": "#d0a600",
+                "on-error": "#ffffff",
+                "on-secondary-fixed": "#001c3a",
+                "on-tertiary-fixed-variant": "#584400",
+                "inverse-on-surface": "#f0f1f2",
+                "primary": "#001e40",
+                "on-surface-variant": "#43474f",
+                "error": "#ba1a1a",
+                "outline": "#737780",
+                "secondary": "#476083",
+                "on-primary-fixed-variant": "#1f477b",
+                "secondary-container": "#bdd6ff",
+                "secondary-fixed-dim": "#afc8f0",
+                "on-tertiary": "#ffffff",
+                "surface-container-highest": "#e1e3e4",
+                "surface-container-high": "#e7e8e9",
+                "on-secondary-container": "#445d80",
+                "on-surface": "#191c1d"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #c3c6d1; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex min-h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f3f4f5] dark:bg-slate-950 flex flex-col z-50">
+<div class="p-6">
+<h1 class="font-['Manrope'] font-extrabold text-[#003366] dark:text-blue-400 text-xl tracking-tight">BANTCinfirm</h1>
+<p class="font-['Inter'] text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Enterprise Intelligence</p>
+</div>
+<nav class="flex flex-col gap-2 p-4 flex-grow">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 select-none transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-['Inter'] text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 select-none transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="send_money">send_money</span>
+<span class="font-['Inter'] text-sm font-medium">Bulk Sender</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 select-none transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="font-['Inter'] text-sm font-medium">Chatbot</span>
+</a>
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-[#003366] dark:text-blue-300 rounded-lg py-3 px-4 border-l-4 border-[#FFCC00] select-none transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+<span class="font-['Inter'] text-sm font-medium">Agent Console</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 select-none transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-['Inter'] text-sm font-medium">Compliance</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 select-none transition-all duration-300 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Inter'] text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant/20">
+<button class="w-full py-3 bg-primary-container text-on-primary rounded-xl font-headline font-bold text-sm shadow-lg shadow-primary-container/20 flex items-center justify-center gap-2">
+<span>Upgrade Plan</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex flex-1 h-screen bg-surface-container-low overflow-hidden">
+<!-- Left: Chat List Sidebar -->
+<section class="w-80 flex flex-col bg-surface border-r border-outline-variant/30">
+<div class="p-6 space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline font-extrabold text-primary text-xl tracking-tight">Active Chats</h2>
+<span class="bg-tertiary text-on-tertiary px-2 py-0.5 rounded-full text-[10px] font-bold">12 NEW</span>
+</div>
+<!-- Performance Stats (Bento Style) -->
+<div class="grid grid-cols-2 gap-2">
+<div class="bg-surface-container-lowest p-3 rounded-xl border-b-2 border-primary-container/10">
+<p class="text-[10px] text-outline font-bold uppercase tracking-wider">Resolved</p>
+<p class="text-xl font-headline font-extrabold text-primary">24</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl border-b-2 border-primary-container/10">
+<p class="text-[10px] text-outline font-bold uppercase tracking-wider">Avg Time</p>
+<p class="text-xl font-headline font-extrabold text-primary">3.2m</p>
+</div>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm" data-icon="search">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-xl pl-10 pr-4 py-2 text-xs focus:ring-2 focus:ring-primary-container/20" placeholder="Search customer..." type="text"/>
+</div>
+</div>
+<!-- Scrollable List -->
+<div class="flex-1 overflow-y-auto custom-scrollbar px-2 space-y-1">
+<!-- Chat Item Active -->
+<div class="p-4 rounded-xl bg-primary-container/5 border-l-4 border-tertiary cursor-pointer group transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="font-bold text-sm text-primary">Marcus Holloway</span>
+<span class="text-[10px] font-medium text-outline">2m ago</span>
+</div>
+<p class="text-xs text-on-surface-variant line-clamp-1">I still haven't received my order confirmation...</p>
+<div class="mt-2 flex gap-1">
+<span class="bg-error-container text-on-error-container text-[8px] px-1.5 py-0.5 rounded font-bold uppercase">Urgent</span>
+<span class="bg-primary-fixed text-on-primary-fixed text-[8px] px-1.5 py-0.5 rounded font-bold uppercase">WhatsApp</span>
+</div>
+</div>
+<!-- Chat Item Inactive -->
+<div class="p-4 rounded-xl hover:bg-surface-container-high cursor-pointer transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="font-bold text-sm text-on-surface">Sarah Chen</span>
+<span class="text-[10px] font-medium text-outline">15m ago</span>
+</div>
+<p class="text-xs text-outline line-clamp-1">Thank you for the quick help!</p>
+</div>
+<!-- Repeat Items -->
+<div class="p-4 rounded-xl hover:bg-surface-container-high cursor-pointer transition-all">
+<div class="flex justify-between items-start mb-1">
+<span class="font-bold text-sm text-on-surface">James Wilson</span>
+<span class="text-[10px] font-medium text-outline">42m ago</span>
+</div>
+<p class="text-xs text-outline line-clamp-1">Can you explain the pricing tiers again?</p>
+</div>
+</div>
+</section>
+<!-- Center: Conversation Window -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest">
+<!-- Chat Header -->
+<header class="h-16 px-6 flex items-center justify-between border-b border-outline-variant/10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="professional portrait of a man with short hair wearing glasses in a minimalist office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl1PikeIFmCcp6MHhpx-YKVy1kLKBRqCySFlQ19haPOIxDYUinqM0J0MO5Ua3wlgS0LKm97ti160ViRaY_DpUzG-uyUzGc2ljq5H_UV2KyeHxVm-K7KhU8FuAR0iolnRE4wagHTyYMJvlwrf5meSqdc5qZ7-5KGIsnb66xxdJtghu7srZcfqP8oQG543BH8jkOy8GiCDNrudf_WCTFAFSBjkWF3gqCyf96Vakk_iTfTaO51VyxTr-Jjh1tvM2wkq5iIgEUqBFf7Ho"/>
+</div>
+<div>
+<h3 class="font-bold text-sm text-primary">Marcus Holloway</h3>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="text-[10px] font-medium text-outline">Online · UTC-5</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="phone">phone</span>
+</button>
+<button class="p-2 text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</div>
+</header>
+<!-- Message History -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6 custom-scrollbar bg-[radial-gradient(#e1e3e4_1px,transparent_1px)] [background-size:20px_20px]">
+<div class="flex justify-center">
+<span class="bg-surface-container-high text-outline text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-tighter">Yesterday</span>
+</div>
+<!-- Incoming -->
+<div class="flex gap-3 max-w-[80%]">
+<div class="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close up headshot of a person for avatar icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2b7VHhN6cwtR5G6NVtWjtrOQuSOaRb6Uzogcj6M46RS1W8Xx5VhWXf4h5VjmIyRqo6z8PUgp_-cipEWHbzYE80u-ok7wNUnrawZdlhjgnFd-Cv6D0qiK1FAciVmI_IJNbGKbsO6N8yI_i6QvC_eOFmIwYPKmUg_qZ3HvgScS0WPwNkj1ml_o8jj3EZtmtSJGePMWcvdkmrp083X_GIoZr3C1a5vCY7Yfqq0gRdYN0B1CZnrOFnwkb1Ftmbb9jKznZby0sTD1xXws"/>
+</div>
+<div class="space-y-1">
+<div class="bg-surface-container p-4 rounded-2xl rounded-tl-none text-sm text-on-surface leading-relaxed">
+                            Hello, I'm having trouble with the bulk sender tool. It keeps saying my CSV format is invalid.
+                        </div>
+<span class="text-[10px] text-outline font-medium">10:45 AM</span>
+</div>
+</div>
+<!-- Outgoing -->
+<div class="flex flex-row-reverse gap-3 max-w-[80%] ml-auto">
+<div class="space-y-1 flex flex-col items-end">
+<div class="bg-primary-container p-4 rounded-2xl rounded-tr-none text-sm text-on-primary-container leading-relaxed">
+                            Hello Marcus! I'm sorry to hear that. Could you please send me a screenshot of the error message?
+                        </div>
+<div class="flex items-center gap-1">
+<span class="text-[10px] text-outline font-medium">10:46 AM</span>
+<span class="material-symbols-outlined text-[14px] text-blue-500" data-icon="done_all" style="font-variation-settings: 'FILL' 1;">done_all</span>
+</div>
+</div>
+</div>
+<!-- Incoming Urgent -->
+<div class="flex gap-3 max-w-[80%]">
+<div class="flex-shrink-0 w-8 h-8 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close up headshot of a person for avatar icon" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCF-kw71mo9jPMOK4MAayy1-Qcgxfk3qcgOmclJ4kSSkG4WrOBnRXsfgaONJC8Y87tTXivteCWUPSPeGKLy2y5BkxUw4QnWMXSr8GQC26YF40G_9loGm7bRMKTByt__tL74Bzf5F7hQaGmmH1hz_V1xbIMowNHPvY2LB7BxzMRvb5P93-zBGky9CSKojHVKXcGmR6GPPmyyv_WBjg-GY6QmyY-HiS-ooifxFHdhLb9wk54gX63Mr6j9a0ZK5QERrrRe9YF6qxDzUlk"/>
+</div>
+<div class="space-y-1">
+<div class="bg-surface-container p-4 rounded-2xl rounded-tl-none text-sm text-on-surface leading-relaxed">
+                            I still haven't received my order confirmation from the last batch. This is urgent as we are launching in an hour.
+                        </div>
+<span class="text-[10px] text-outline font-medium">2m ago</span>
+</div>
+</div>
+</div>
+<!-- Chat Input Area -->
+<footer class="p-6 border-t border-outline-variant/10 bg-surface">
+<div class="flex gap-2 mb-3">
+<button class="px-3 py-1.5 bg-surface-container-high hover:bg-surface-variant text-primary text-[11px] font-bold rounded-full transition-colors">
+                        Quick Reply: "Checking Now"
+                    </button>
+<button class="px-3 py-1.5 bg-surface-container-high hover:bg-surface-variant text-primary text-[11px] font-bold rounded-full transition-colors">
+                        Quick Reply: "Format Guide"
+                    </button>
+<button class="px-3 py-1.5 bg-tertiary/10 hover:bg-tertiary/20 text-tertiary text-[11px] font-bold rounded-full transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="move_item">move_item</span>
+                        Transfer Chat
+                    </button>
+</div>
+<div class="relative bg-surface-container-low rounded-2xl p-2 focus-within:ring-2 focus-within:ring-primary/10 transition-all">
+<textarea class="w-full bg-transparent border-none focus:ring-0 text-sm resize-none h-20 px-3 py-2 custom-scrollbar" placeholder="Type your message here..."></textarea>
+<div class="flex items-center justify-between px-3 pb-2">
+<div class="flex gap-3">
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined" data-icon="sentiment_satisfied">sentiment_satisfied</span></button>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined" data-icon="attach_file">attach_file</span></button>
+<button class="text-outline hover:text-primary"><span class="material-symbols-outlined" data-icon="image">image</span></button>
+</div>
+<button class="bg-primary-container text-on-primary px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-2 shadow-lg shadow-primary-container/20">
+<span>Send</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</footer>
+</section>
+<!-- Right: Customer Profile Sidebar -->
+<section class="w-72 flex flex-col bg-surface border-l border-outline-variant/30 overflow-y-auto custom-scrollbar">
+<div class="p-6 text-center">
+<div class="w-24 h-24 rounded-full mx-auto border-4 border-surface-container-high p-1 mb-4">
+<img class="w-full h-full object-cover rounded-full" data-alt="profile portrait of an entrepreneur in a professional setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyUKTg-2rYDybp0WXwGPjA5X6QgMb4vhsaFHz3GvWi2g_MCAra73msDgaZEKWfZVYDPgqtoHvd-6PaCVcZDfArDAWtusT7eoxgnoNDH7L8Z-9OlCMxiLXup773a5CeiCnzYtLWPeKVP0QoD0J3vc2c6FstD7yoWVHI5LuZiioMHE_A4iEEqedQQbZSCjPfmaUn_5v0szD-E-FZqop4qweQWX6SGdlaLCaYDVxrGWfKnPbBH2UEb2LvgVBVjSq-P4Xq3sD_H7TbuJE"/>
+</div>
+<h4 class="font-headline font-bold text-primary text-lg">Marcus Holloway</h4>
+<p class="text-outline text-xs">+1 (555) 902-3481</p>
+<div class="mt-4 flex justify-center gap-2">
+<span class="bg-primary-fixed text-on-primary-fixed text-[10px] px-2 py-0.5 rounded-full font-bold">Enterprise Plan</span>
+<span class="bg-surface-container-high text-outline text-[10px] px-2 py-0.5 rounded-full font-bold">Verified</span>
+</div>
+</div>
+<div class="p-6 border-t border-outline-variant/10 space-y-6">
+<div>
+<h5 class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">Customer Tags</h5>
+<div class="flex flex-wrap gap-2">
+<span class="px-2 py-1 bg-surface-container text-primary text-[10px] font-bold rounded">High-Value</span>
+<span class="px-2 py-1 bg-surface-container text-primary text-[10px] font-bold rounded">Logistics</span>
+<span class="px-2 py-1 bg-surface-container text-primary text-[10px] font-bold rounded">USA-East</span>
+<button class="px-2 py-1 border border-dashed border-outline-variant text-outline text-[10px] font-bold rounded hover:bg-surface-container transition-colors">+ Add</button>
+</div>
+</div>
+<div>
+<h5 class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">Internal Notes</h5>
+<div class="bg-surface-container-high p-4 rounded-xl space-y-3">
+<div class="text-[11px] leading-relaxed italic text-on-surface-variant">
+                            "Marcus is sensitive to latency issues. Always prioritize his tickets during high-volume periods."
+                            <div class="mt-2 text-[9px] text-outline font-bold not-italic">— Sarah K, Senior Lead</div>
+</div>
+<div class="text-[11px] leading-relaxed italic text-on-surface-variant">
+                            "Prefers CSV documentation over direct video calls."
+                            <div class="mt-2 text-[9px] text-outline font-bold not-italic">— 3 days ago</div>
+</div>
+<button class="w-full py-2 text-[10px] font-extrabold text-primary border-t border-outline-variant/10 mt-2 hover:underline">View All 8 Notes</button>
+</div>
+</div>
+<div>
+<h5 class="text-[10px] font-bold uppercase tracking-widest text-outline mb-3">Quick Actions</h5>
+<div class="space-y-2">
+<button class="w-full flex items-center justify-between p-3 rounded-xl border border-outline-variant/30 hover:bg-surface-container transition-all">
+<span class="text-xs font-bold text-on-surface">Block Contact</span>
+<span class="material-symbols-outlined text-sm text-error" data-icon="block">block</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 rounded-xl border border-outline-variant/30 hover:bg-surface-container transition-all">
+<span class="text-xs font-bold text-on-surface">Request Feedback</span>
+<span class="material-symbols-outlined text-sm text-primary" data-icon="star">star</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

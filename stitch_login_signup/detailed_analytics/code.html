@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BANTCinfirm Analytics Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "outline-variant": "#c3c6d1",
+              "primary": "#001e40",
+              "surface-dim": "#d9dadb",
+              "surface-container-high": "#e7e8e9",
+              "primary-container": "#003366",
+              "tertiary": "#745b00",
+              "on-secondary": "#ffffff",
+              "primary-fixed": "#d5e3ff",
+              "background": "#f8f9fa",
+              "on-primary": "#ffffff",
+              "secondary-fixed": "#d4e3ff",
+              "secondary": "#476083",
+              "on-surface-variant": "#43474f",
+              "error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#f1c100",
+              "on-error-container": "#93000a",
+              "secondary-container": "#bdd6ff",
+              "tertiary-container": "#d0a600",
+              "surface-container-highest": "#e1e3e4",
+              "tertiary-fixed": "#ffe08b",
+              "surface-bright": "#f8f9fa",
+              "outline": "#737780",
+              "on-primary-container": "#799dd6",
+              "surface-container-low": "#f3f4f5",
+              "surface-tint": "#3a5f94",
+              "primary-fixed-dim": "#a7c8ff",
+              "surface": "#f8f9fa",
+              "on-primary-fixed-variant": "#1f477b",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#edeeef",
+              "on-primary-fixed": "#001b3c",
+              "inverse-on-surface": "#f0f1f2",
+              "on-secondary-fixed": "#001c3a",
+              "surface-variant": "#e1e3e4",
+              "secondary-fixed-dim": "#afc8f0",
+              "on-tertiary-fixed": "#241a00",
+              "inverse-surface": "#2e3132",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#2f486a",
+              "on-secondary-container": "#445d80",
+              "on-tertiary-fixed-variant": "#584400",
+              "inverse-primary": "#a7c8ff",
+              "on-surface": "#191c1d",
+              "error": "#ba1a1a",
+              "on-error": "#ffffff",
+              "on-background": "#191c1d",
+              "on-tertiary-container": "#4f3d00"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r-0 bg-[#f3f4f5] dark:bg-slate-950 flex flex-col z-[60]">
+<div class="p-6">
+<h1 class="font-headline font-extrabold text-[#003366] dark:text-blue-400 text-xl tracking-tight">BANTCinfirm</h1>
+<p class="text-[10px] uppercase tracking-widest text-outline font-bold mt-1">Enterprise Intelligence</p>
+</div>
+<nav class="flex flex-col gap-2 p-4 pt-4 overflow-y-auto">
+<a class="flex items-center gap-3 bg-white dark:bg-slate-900 text-[#003366] dark:text-blue-300 rounded-lg py-3 px-4 border-l-4 border-[#FFCC00] font-['Inter'] text-sm font-medium hover:translate-x-1 transition-transform duration-200 select-none" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 font-['Inter'] text-sm font-medium hover:translate-x-1 transition-transform duration-200 select-none" href="#">
+<span class="material-symbols-outlined">send_money</span>
+                Bulk Sender
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 font-['Inter'] text-sm font-medium hover:translate-x-1 transition-transform duration-200 select-none" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+                Chatbot
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 font-['Inter'] text-sm font-medium hover:translate-x-1 transition-transform duration-200 select-none" href="#">
+<span class="material-symbols-outlined">support_agent</span>
+                Agent Console
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 font-['Inter'] text-sm font-medium hover:translate-x-1 transition-transform duration-200 select-none" href="#">
+<span class="material-symbols-outlined">gavel</span>
+                Compliance
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 py-3 px-4 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 font-['Inter'] text-sm font-medium hover:translate-x-1 transition-transform duration-200 select-none" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto p-4">
+<button class="w-full py-3 px-4 bg-gradient-to-br from-primary to-primary-container text-on-primary rounded-xl font-headline font-bold text-sm shadow-sm hover:opacity-90 transition-opacity">
+                Upgrade Plan
+            </button>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 left-64 right-0 h-16 glass-header border-b-0 flex items-center justify-between px-8 z-50">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body w-64" placeholder="Search analytics..." type="text"/>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 border-r border-outline-variant pr-6">
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">notifications</span>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-primary transition-colors">settings</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold font-headline text-primary-container leading-none">Alex Rivera</p>
+<p class="text-[10px] text-outline">Admin Access</p>
+</div>
+<img alt="User profile avatar" class="w-10 h-10 rounded-full object-cover border-2 border-surface-container-high" data-alt="Close up portrait of a professional man with a friendly expression in a modern office environment with natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKT0EhTHFti22rV0cH-s5irUevgjuzfshc1Iv9UHQttWNO41A9I8-4LXQh-0XO1-_WVgd1OmdlsA9v32fWhTJ6SKXtomg659dYx1PxyTrUNOCbTLYMbLGJxBfNsz5DiFgQ36FrQs5yvQu3mkuM82zNUIa7ju0cylksIIJUvGMDf8SZUkPdrWcxQzov9owOSw18PM-BHcfac1CcZRaykY7A7PKge7zrrtPNI0toxMUCmlFNdiv4UJqc0E6ICBwpn6zZAOOvI4AuXsE"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 p-8 min-h-screen">
+<!-- Header Section -->
+<div class="mb-10 flex justify-between items-end">
+<div>
+<h2 class="text-3xl font-headline font-extrabold text-primary tracking-tight">Intelligence Overview</h2>
+<p class="text-on-surface-variant font-body mt-1">Real-time performance metrics across your enterprise channels.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-lowest text-on-surface text-sm font-semibold shadow-sm border border-outline-variant/20 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-sm">calendar_today</span>
+                    Last 30 Days
+                </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#FFCC00] text-[#241a00] text-sm font-bold shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-sm">download</span>
+                    Export PDF
+                </button>
+</div>
+</div>
+<!-- 1. Global Metrics Bar (Architectural Precision Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)] relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full -mr-8 -mt-8 group-hover:scale-110 transition-transform duration-500"></div>
+<p class="text-xs font-bold text-outline uppercase tracking-widest mb-2">Total Messages</p>
+<h3 class="text-3xl font-headline font-extrabold text-primary-container">1.28M</h3>
+<p class="text-[10px] text-green-600 font-bold mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12.5% from last month
+                </p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)] relative overflow-hidden group">
+<p class="text-xs font-bold text-outline uppercase tracking-widest mb-2">Delivery Rate</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-headline font-extrabold text-primary-container">98.2%</h3>
+<span class="text-xs font-bold text-tertiary">Optimal</span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full mt-4">
+<div class="h-full bg-primary-container rounded-full" style="width: 98.2%"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)]">
+<p class="text-xs font-bold text-outline uppercase tracking-widest mb-2">Read Rate</p>
+<h3 class="text-3xl font-headline font-extrabold text-primary-container">85.4%</h3>
+<p class="text-[10px] text-primary-container/60 font-medium mt-2">Benchmark: 78.0%</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)]">
+<p class="text-xs font-bold text-outline uppercase tracking-widest mb-2">Avg. Response</p>
+<h3 class="text-3xl font-headline font-extrabold text-primary-container">42s</h3>
+<p class="text-[10px] text-tertiary font-bold mt-2 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">bolt</span> 15% faster than avg
+                </p>
+</div>
+</div>
+<!-- 2. Interactive Charts Section (Bento Grid) -->
+<div class="grid grid-cols-12 gap-6 mb-10">
+<!-- Message Throughput Chart -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)] h-[400px] flex flex-col">
+<div class="flex justify-between items-center mb-8">
+<div>
+<h4 class="text-lg font-headline font-extrabold text-primary">Message Throughput</h4>
+<p class="text-xs text-outline">Volume trend for Sent vs. Delivered</p>
+</div>
+<div class="flex gap-4 text-[10px] font-bold uppercase tracking-wider">
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-primary"></span> Sent</span>
+<span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-tertiary"></span> Delivered</span>
+</div>
+</div>
+<!-- Visual Chart Representation -->
+<div class="flex-grow flex items-end gap-1 w-full pb-2">
+<!-- Bars/Mock chart lines -->
+<div class="flex-grow flex items-end justify-between h-48 px-2 relative">
+<div class="absolute inset-0 border-b border-outline-variant/10 flex flex-col justify-between">
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+<div class="border-t border-outline-variant/10 w-full h-0"></div>
+</div>
+<!-- Mock bars -->
+<div class="w-3 bg-primary-container/20 h-[40%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[55%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[45%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[70%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[65%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[80%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[75%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[60%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[90%] rounded-t-sm"></div>
+<div class="w-3 bg-[#FFCC00] h-[85%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[88%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[70%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[95%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[80%] rounded-t-sm"></div>
+<div class="w-3 bg-primary-container/20 h-[60%] rounded-t-sm"></div>
+</div>
+</div>
+<div class="flex justify-between text-[10px] text-outline px-2 mt-4">
+<span>Oct 01</span>
+<span>Oct 10</span>
+<span>Oct 20</span>
+<span>Oct 30</span>
+</div>
+</div>
+<!-- Channel Distribution -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest p-8 rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)] flex flex-col">
+<h4 class="text-lg font-headline font-extrabold text-primary mb-1">Channel Distribution</h4>
+<p class="text-xs text-outline mb-8">Traffic allocation by platform</p>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>Bulk Sender</span>
+<span class="text-primary">52%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 52%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>Chatbot</span>
+<span class="text-primary">31%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container rounded-full" style="width: 31%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-2">
+<span>Agent Console</span>
+<span class="text-primary">17%</span>
+</div>
+<div class="w-full h-2 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 17%"></div>
+</div>
+</div>
+</div>
+<div class="mt-auto pt-10">
+<div class="p-4 bg-surface-container-low rounded-xl border border-dashed border-outline-variant/50">
+<p class="text-[10px] font-bold text-outline uppercase mb-2">Top Channel Insight</p>
+<p class="text-xs font-medium text-primary leading-relaxed">Bulk Sender volume increased by 22% this week due to Q4 campaign launches.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- 3 & 4. Agent Performance & Chatbot Intelligence -->
+<div class="grid grid-cols-12 gap-6 mb-10">
+<!-- Agent Performance Table -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)] overflow-hidden">
+<div class="p-6 border-b border-outline-variant/10 flex justify-between items-center">
+<h4 class="text-lg font-headline font-extrabold text-primary">Agent Performance</h4>
+<span class="text-[10px] font-bold text-primary bg-primary-fixed px-2 py-1 rounded">Live Feed</span>
+</div>
+<table class="w-full text-left">
+<thead class="bg-surface-container-low text-[10px] font-bold uppercase tracking-wider text-outline">
+<tr>
+<th class="px-6 py-4">Agent Name</th>
+<th class="px-6 py-4 text-center">Resolved</th>
+<th class="px-6 py-4 text-center">Avg Handle</th>
+<th class="px-6 py-4 text-right">CSAT</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/5">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center font-bold text-xs text-on-secondary-container">SH</div>
+<div>
+<p class="text-sm font-bold text-primary">Sarah Hughes</p>
+<p class="text-[10px] text-outline">Senior Agent</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center text-sm font-medium">142</td>
+<td class="px-6 py-4 text-center text-sm font-medium">3m 12s</td>
+<td class="px-6 py-4 text-right">
+<span class="px-2 py-1 rounded bg-green-50 text-green-700 font-bold text-xs">4.9/5</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-xs text-on-primary-fixed">MK</div>
+<div>
+<p class="text-sm font-bold text-primary">Marcus King</p>
+<p class="text-[10px] text-outline">Junior Agent</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center text-sm font-medium">98</td>
+<td class="px-6 py-4 text-center text-sm font-medium">4m 45s</td>
+<td class="px-6 py-4 text-right">
+<span class="px-2 py-1 rounded bg-green-50 text-green-700 font-bold text-xs">4.7/5</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center font-bold text-xs text-on-tertiary-fixed">ET</div>
+<div>
+<p class="text-sm font-bold text-primary">Elena Tan</p>
+<p class="text-[10px] text-outline">Support Specialist</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-center text-sm font-medium">115</td>
+<td class="px-6 py-4 text-center text-sm font-medium">2m 58s</td>
+<td class="px-6 py-4 text-right">
+<span class="px-2 py-1 rounded bg-green-50 text-green-700 font-bold text-xs">4.8/5</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Chatbot Intelligence -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-6">
+<!-- Deflection Rate -->
+<div class="bg-primary text-on-primary p-6 rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.1)] flex flex-col justify-center relative overflow-hidden h-1/2">
+<div class="absolute right-0 bottom-0 opacity-10">
+<span class="material-symbols-outlined text-[120px]" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<p class="text-xs font-bold opacity-60 uppercase tracking-widest mb-1">AI Deflection Rate</p>
+<h3 class="text-4xl font-headline font-extrabold mb-4">64.2%</h3>
+<p class="text-xs leading-relaxed max-w-[240px]">The chatbot successfully resolved 8,421 queries without human intervention this month.</p>
+</div>
+<!-- Sentiment Analysis -->
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)] h-1/2">
+<h4 class="text-sm font-bold text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">psychology</span>
+                        Sentiment Analysis
+                    </h4>
+<div class="flex gap-1 h-3 rounded-full overflow-hidden mb-6">
+<div class="h-full bg-green-500" style="width: 65%"></div>
+<div class="h-full bg-slate-200" style="width: 25%"></div>
+<div class="h-full bg-red-400" style="width: 10%"></div>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div class="text-center">
+<p class="text-[10px] font-bold text-outline mb-1">Positive</p>
+<p class="text-sm font-extrabold text-green-600">65%</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold text-outline mb-1">Neutral</p>
+<p class="text-sm font-extrabold text-slate-500">25%</p>
+</div>
+<div class="text-center">
+<p class="text-[10px] font-bold text-outline mb-1">Negative</p>
+<p class="text-sm font-extrabold text-red-600">10%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 5. Compliance Audit Log Preview -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(0,27,60,0.04)] overflow-hidden">
+<div class="px-6 py-4 bg-primary-container text-on-primary flex justify-between items-center">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+<h4 class="text-sm font-headline font-bold">Compliance Audit Log</h4>
+</div>
+<button class="text-xs font-bold text-tertiary-fixed hover:underline">View All Checks</button>
+</div>
+<div class="p-2">
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-lg group">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<div>
+<p class="text-xs font-bold text-primary">Data Encryption Protocol Check</p>
+<p class="text-[10px] text-outline">Verified on: Oct 28, 2023 at 14:22 GMT</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-green-600 uppercase">Passed</span>
+<span class="material-symbols-outlined text-outline text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-lg group">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-green-500"></div>
+<div>
+<p class="text-xs font-bold text-primary">PII Masking Verification</p>
+<p class="text-[10px] text-outline">Verified on: Oct 28, 2023 at 11:05 GMT</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-green-600 uppercase">Passed</span>
+<span class="material-symbols-outlined text-outline text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 hover:bg-surface-container-low transition-colors rounded-lg group border-t border-outline-variant/5">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-[#FFCC00]"></div>
+<div>
+<p class="text-xs font-bold text-primary">Retention Policy Audit</p>
+<p class="text-[10px] text-outline">Scheduled for: Oct 29, 2023</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[10px] font-bold text-tertiary uppercase">Pending</span>
+<span class="material-symbols-outlined text-outline text-lg opacity-0 group-hover:opacity-100 transition-opacity">chevron_right</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
